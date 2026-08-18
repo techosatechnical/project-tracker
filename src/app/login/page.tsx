@@ -45,7 +45,7 @@ export default function LoginPage() {
           <p className="text-lg text-slate-500 max-w-sm mx-auto">The premier management platform for schools and technical events.</p>
         </div>
 
-        <Card className="w-full max-w-[420px] border-0 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] bg-white/80 backdrop-blur-3xl ring-1 ring-slate-200/50">
+        <Card className="w-full max-w-105 border-0 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] bg-white/80 backdrop-blur-3xl ring-1 ring-slate-200/50">
           <CardContent className="flex flex-col p-8 space-y-8">
             <div className="space-y-2 text-center">
               <h2 className="text-2xl font-semibold text-slate-800 tracking-tight">Welcome Back</h2>

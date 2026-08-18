@@ -93,15 +93,16 @@ export default function CalendarPage() {
       case 'Exhibition': return 'bg-purple-100 text-purple-700 border-purple-200 hover:bg-purple-200';
       case 'Competition': return 'bg-orange-100 text-orange-700 border-orange-200 hover:bg-orange-200';
       case 'Startup Corner': return 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-200';
+      case 'Idea Submission': return 'bg-amber-100 text-amber-700 border-amber-200 hover:bg-amber-200';
       default: return 'bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200';
     }
   };
 
   return (
     <div className="flex-1 flex flex-col h-[calc(100vh-(--spacing(16)))] p-4 md:p-8 pt-6">
-      <div className="flex items-center justify-between space-y-2 mb-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0 mb-6">
         <h2 className="text-3xl font-bold tracking-tight text-slate-900">Calendar</h2>
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-4 self-end sm:self-auto">
           <h3 className="text-lg font-semibold text-slate-700 w-40 text-center">
             {monthName} {year}
           </h3>
@@ -122,15 +123,16 @@ export default function CalendarPage() {
             Loading calendar data...
           </div>
         ) : (
-          <>
-            <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50/50">
-              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(dayName => (
-                <div key={dayName} className="py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                  {dayName}
-                </div>
-              ))}
-            </div>
-            <div className="flex-1 grid grid-cols-7 auto-rows-fr">
+          <div className="flex-1 overflow-x-auto flex flex-col">
+            <div className="min-w-[700px] flex-1 flex flex-col h-full">
+              <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50/50 shrink-0">
+                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(dayName => (
+                  <div key={dayName} className="py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    {dayName}
+                  </div>
+                ))}
+              </div>
+              <div className="flex-1 grid grid-cols-7 auto-rows-fr">
               {days.map((day, index) => {
                 const dayProjects = day ? getProjectsForDay(day) : [];
                 return (
@@ -175,7 +177,8 @@ export default function CalendarPage() {
                 );
               })}
             </div>
-          </>
+          </div>
+        </div>
         )}
       </div>
     </div>

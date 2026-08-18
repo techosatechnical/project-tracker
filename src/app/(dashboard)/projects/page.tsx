@@ -71,14 +71,6 @@ export default function ProjectsPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
         <h2 className="text-3xl font-bold tracking-tight">Projects</h2>
-        <div className="flex items-center space-x-2">
-          <Link href="/projects/new">
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Add Project
-            </Button>
-          </Link>
-        </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -112,6 +104,7 @@ export default function ProjectsPage() {
           <option value="Exhibition">Exhibition</option>
           <option value="Competition">Competition</option>
           <option value="Startup Corner">Startup Corner</option>
+          <option value="Idea Submission">Idea Submission</option>
           <option value="Hackathon">Hackathon</option>
         </select>
         <select
@@ -162,7 +155,15 @@ export default function ProjectsPage() {
                   {project.eventDate && (
                     <div className="flex justify-between">
                       <span className="text-slate-500">Event Date:</span>
-                      <span className="font-medium">{new Date(project.eventDate).toLocaleDateString()}</span>
+                      <span className="font-medium">{new Date(project.eventDate).toLocaleDateString('en-GB')}</span>
+                    </div>
+                  )}
+                  {project.submissionUrl && (
+                    <div className="flex justify-between items-center mt-2">
+                      <span className="text-slate-500">Link:</span>
+                      <a href={project.submissionUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-blue-600 hover:text-blue-800 underline underline-offset-2">
+                        View Submission
+                      </a>
                     </div>
                   )}
                 </div>

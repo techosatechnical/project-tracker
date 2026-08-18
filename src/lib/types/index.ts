@@ -16,7 +16,7 @@ export type School = {
 };
 
 export type ProjectStatus = 'Not Started' | 'In Progress' | 'Completed' | 'Cancelled';
-export type ProjectType = 'Exhibition' | 'Competition' | 'Startup Corner' | 'Other';
+export type ProjectType = 'Exhibition' | 'Competition' | 'Startup Corner' | 'Idea Submission' | 'Other';
 
 export type Project = {
   id: string;
@@ -26,6 +26,7 @@ export type Project = {
   description: string;
   eventDate: number | null; // stored as timestamp in ms
   submissionDate: number | null; // stored as timestamp in ms
+  submissionUrl?: string | null;
   assignedTo: string;
   status: ProjectStatus;
   createdAt: number;

@@ -8,6 +8,7 @@ import { Project, School } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Calendar, Plus, FileText } from 'lucide-react';
 
 export default function DashboardPage() {
   const [schools, setSchools] = useState<School[]>([]);
@@ -52,11 +53,12 @@ export default function DashboardPage() {
   const upcomingProjects = projects
     .filter(p => p.status === 'In Progress' || p.status === 'Not Started')
     .sort((a, b) => {
-      const dateA = a.eventDate || Infinity;
-      const dateB = b.eventDate || Infinity;
+      const dateA = a.eventDate || a.submissionDate || Infinity;
+      const dateB = b.eventDate || b.submissionDate || Infinity;
+      if (dateA === Infinity && dateB === Infinity) return 0;
       return dateA - dateB;
     })
-    .slice(0, 5);
+    .slice(0, 10);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -68,10 +70,20 @@ export default function DashboardPage() {
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
+        <div className="flex md:hidden items-center space-x-2">
+          <Link href="/projects/new" className="p-2 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-xl transition-colors" title="Add Project">
+            <Plus className="h-5 w-5" />
+          </Link>
+          <Link href="/calendar" className="p-2 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-indigo-600 rounded-xl transition-colors" title="Calendar">
+            <Calendar className="h-5 w-5" />
+          </Link>
+        </div>
+      </div>
       
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
+        <Card className="hidden md:block">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-slate-500">Total Schools</CardTitle>
           </CardHeader>
@@ -121,7 +133,8 @@ export default function DashboardPage() {
                     <th className="px-6 py-3 font-medium">Project Name</th>
                     <th className="px-6 py-3 font-medium">School</th>
                     <th className="px-6 py-3 font-medium">Type</th>
-                    <th className="px-6 py-3 font-medium">Event Date</th>
+                    <th className="px-6 py-3 font-medium">Date</th>
+                    <th className="px-6 py-3 font-medium text-center">File</th>
                     <th className="px-6 py-3 font-medium text-right">Status</th>
                   </tr>
                 </thead>
@@ -136,10 +149,19 @@ export default function DashboardPage() {
                       <td className="px-6 py-4">{schoolMap[project.schoolId] || 'Unknown'}</td>
                       <td className="px-6 py-4">{project.type}</td>
                       <td className="px-6 py-4">
-                        {project.eventDate ? new Date(project.eventDate).toLocaleDateString() : 'N/A'}
+                        {(project.eventDate || project.submissionDate) 
+                          ? new Date(project.eventDate || project.submissionDate!).toLocaleDateString('en-GB') 
+                          : 'N/A'}
+                      </td>
+                      <td className="px-6 py-4 text-center">
+                        {project.type === 'Idea Submission' && project.submissionUrl && (
+                          <a href={project.submissionUrl} target="_blank" rel="noopener noreferrer" title="View Submission" className="inline-flex p-1.5 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors">
+                            <FileText className="h-4 w-4" />
+                          </a>
+                        )}
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <div className={`inline-flex px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(project.status)}`}>
+                        <div className={`inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium border ${getStatusColor(project.status)}`}>
                           {project.status}
                         </div>
                       </td>

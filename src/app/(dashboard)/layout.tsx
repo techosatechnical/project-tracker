@@ -4,7 +4,8 @@ import { useAuth } from '@/lib/firebase/auth';
 import { useRouter, usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { Menu } from 'lucide-react';
+import { Menu, Calendar, Plus } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -33,29 +34,31 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50">
+    <div className="flex h-screen overflow-hidden bg-transparent">
       {/* Desktop Sidebar */}
       <div className="hidden md:flex md:w-64 md:flex-col border-r bg-white">
         <Sidebar />
       </div>
 
       {/* Mobile Navigation */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-white border-b z-20 flex items-center px-4">
-        <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-          <Menu className="h-6 w-6" />
-        </Button>
-        <span className="ml-4 font-semibold">Project Tracker</span>
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/70 backdrop-blur-xl border-b border-slate-200/50 z-30 flex items-center px-4 shadow-sm justify-between">
+        <div className="flex items-center">
+          <Button variant="ghost" size="icon" className="hover:bg-slate-200/50" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <Menu className="h-6 w-6 text-slate-700" />
+          </Button>
+          <span className="ml-2 font-bold text-slate-900 text-lg tracking-tight">Project Tracker</span>
+        </div>
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-10 pt-14 bg-white">
+        <div className="md:hidden fixed inset-0 z-20 pt-16 bg-white/95 backdrop-blur-3xl animate-in fade-in duration-200">
           <Sidebar />
         </div>
       )}
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto pt-14 md:pt-0 p-4 md:p-8">
-        <div className="mx-auto max-w-6xl">
+      <main className="flex-1 overflow-y-auto pt-16 md:pt-0 pb-20 md:pb-8 px-4 md:px-8 custom-scrollbar">
+        <div className="mx-auto max-w-6xl mt-4 md:mt-8">
           {children}
         </div>
       </main>
