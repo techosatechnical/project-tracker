@@ -4,6 +4,7 @@ import { useAuth } from '@/lib/firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { ArrowRight, GraduationCap } from 'lucide-react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 
@@ -36,8 +37,8 @@ export default function LoginPage() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-indigo-500/10 rounded-full blur-3xl opacity-50"></div>
 
       <div className="relative z-10 flex flex-col items-center w-full px-4">
-        <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-blue-600 to-indigo-600 shadow-xl shadow-indigo-600/20">
-          <GraduationCap className="h-8 w-8 text-white" />
+        <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-2xl p-2">
+          <Image src="/logo.png" alt="Project Tracker Logo" width={80} height={80} className="object-contain" />
         </div>
 
         <div className="text-center mb-10 space-y-3">
