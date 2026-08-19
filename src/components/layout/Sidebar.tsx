@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/firebase/auth';
-import { LayoutDashboard, GraduationCap, FolderKanban, Calendar, LogOut, Plus } from 'lucide-react';
+import { LayoutDashboard, GraduationCap, FolderKanban, Calendar, LogOut, Plus, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 
@@ -16,6 +16,10 @@ const navItems = [
 export function Sidebar() {
   const pathname = usePathname();
   const { user, signOut } = useAuth();
+
+  const filteredNavItems = user?.role === 'Admin' 
+    ? [...navItems, { name: 'Users', href: '/users', icon: Users }] 
+    : navItems;
 
   return (
     <div className="flex flex-col h-full bg-white/60 backdrop-blur-2xl border-r border-slate-200/50">
@@ -34,7 +38,7 @@ export function Sidebar() {
       </div>
 
       <nav className="flex-1 px-4 space-y-1 overflow-y-auto">
-        {navItems.map((item) => {
+        {filteredNavItems.map((item) => {
           const isActive = pathname.startsWith(item.href);
           return (
             <div key={item.name} className="flex items-center gap-1">

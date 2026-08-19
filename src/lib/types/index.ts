@@ -3,6 +3,7 @@ export type User = {
   name: string;
   email: string;
   role: string;
+  status: 'pending' | 'approved' | 'rejected';
 };
 
 export type School = {

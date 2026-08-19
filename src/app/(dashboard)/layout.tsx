@@ -17,6 +17,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   useEffect(() => {
     if (!loading && !user) {
       router.push('/login');
+    } else if (!loading && user && user.status === 'pending') {
+      router.push('/pending');
     }
   }, [user, loading, router]);
 
